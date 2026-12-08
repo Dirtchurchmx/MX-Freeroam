@@ -1090,7 +1090,7 @@ function MV_TR(f){const tr=TRK.find(t=>t.name===f.tr);let bi=tr.i0,bd=1e9;for(le
 const i1=Math.min(tr.i1,bi+1),i0=Math.max(tr.i0,bi-1),tx=PXa[i1]-PXa[i0],tz=PZa[i1]-PZa[i0],l=Math.hypot(tx,tz)||1,nx=-tz/l,nz=tx/l,o=PHW[bi]+1.8;
 return[[PXa[bi]+nx*o,PZa[bi]+nz*o],[PXa[bi]-nx*o,PZa[bi]-nz*o]]}
 function anim(t){flagAnim(t);for(const f of FIRES){const p=f.userData.p,k=.8+.3*Math.sin(t*13+p)+.12*Math.sin(t*29+p*2);f.scale.set(1+.12*Math.sin(t*17+p),k,1+.12*Math.cos(t*19+p));f.position.y=f.userData.b-(1-k)*.4}}
-return{H,col,sdM,ground,strip:stripAt,build:buildAll,anim,rjBase,rjP,RJX,RJZ,RJW,RJHE,RJHR,RJS}
+return{H,col,colT,sdM,ground,strip:stripAt,build:buildAll,anim,rjBase,rjP,RJX,RJZ,RJW,RJHE,RJHR,RJS}
 })();
 
 // ---------- BRONX NIGHT: brick city, steel overpasses, street lights, traffic ----------
@@ -1294,9 +1294,9 @@ im.castShadow=true;im.frustumCulled=false;WG.add(im);westTown();desertSigns()},
 a:{z:0x3b78d0,m:0xe8c9a0,w:0xffb060,fog:0xe3c79c,fd:.0022,hs:0xfff0d0,hg:0xa07848,hi:1,sc:0xfff0d8,si:1.25,sd:[40,70,-30],ex:1.1}},
 {n:'SX ARENA',laps:2,ring:[90,44],pth:1,wall:SKW,tag:'Snake-run supercross: chicanes, hairpin berms, tyre walls, sponsor banners',size:[480,260,864,468],spawn:[-120,SKZ,Math.PI/2],sd:sdM,lap:1,gate:[SKG,SKZ],
 h:hM,col:colM,build:()=>{buildSnake();sxGate(SKG,SKZ)},a:AS},
-{n:'SNOW MOUNTAIN',tag:'Huge snowy stone mountain: berms + ruts on the dirt lines, log ski resort, big fluro ski jump, roof jump cabin',size:[1200,1600,600,800],spawn:[0,-482,0],sd:MV.sdM,h:MV.H,ground:MV.ground,strip:MV.strip,smooth:1,col:MV.col,build:MV.build,anim:MV.anim,far:1100,
+{n:'SNOW MOUNTAIN',tag:'Huge snowy stone mountain: berms + ruts on the dirt lines, log ski resort, big fluro ski jump, roof jump cabin',size:[1200,1600,600,800],spawn:[0,-482,0],sd:MV.sdM,h:MV.H,ground:MV.ground,strip:MV.strip,smooth:1,col:MV.col,colT:MV.colT,build:MV.build,anim:MV.anim,far:1100,
 a:{z:0x2d6fd0,m:0x9cc6ee,w:0xf0f5ff,fog:0xcdd9e8,fd:.0016,hs:0xdfeaff,hg:0xc8d4e4,hi:.8,sc:0xfff3dd,si:1.05,sd:[-60,90,40],ex:1}},CITY];
-function atmo(a){scene.background.set(a.fog);scene.fog.color.set(a.fog);scene.fog.density=Math.max(a.fd,[.0056,.0033,0][gfxQ()]);skyU.uZ.value.set(a.z);skyU.uM.value.set(a.m);skyU.uW.value.set(a.w);hemi.color.set(a.hs);hemi.groundColor.set(a.hg);hemi.intensity=a.hi;sun.color.set(a.sc);sun.intensity=a.si;SDV.set(...a.sd);skyG.children[1].visible=skyG.children[2].visible=!!a.night;ren.toneMappingExposure=a.ex}
+function atmo(a){scene.background.set(a.fog);scene.fog.color.set(a.fog);scene.fog.density=Math.max(a.fd,[.0056,.0033,0][gfxQ()]);skyU.uZ.value.set(a.z);skyU.uM.value.set(a.m);skyU.uW.value.set(a.w);hemi.color.set(a.hs);hemi.groundColor.set(a.hg);hemi.intensity=a.hi;sun.color.set(a.sc);sun.intensity=a.si;SDV.set(...a.sd);skyG.children[1].visible=skyG.children[2].visible=!!a.night;ren.toneMappingExposure=a.ex;nightKit(a.night&&a.hi<1)}
 let WX={t:'auto',w:'clear'},WXB={hi:1,m:0x888888};try{Object.assign(WX,JSON.parse(localStorage.getItem('dc_wx')))}catch(e){}
 const TOD={day:{z:0x2f6bd8,m:0x9fc4ee,w:0xffe6c0,fog:0xbcd2ea,fd:.004,hs:0xcfe3ff,hg:0x6a7a5a,hi:.95,sc:0xfff4e0,si:1.2,sd:[50,80,30],ex:1.1},noon:{z:0x2a62d0,m:0x8dbcf0,w:0xdfeaff,fog:0xc4d8ee,fd:.0035,hs:0xe8f1ff,hg:0x7a8a60,hi:1.05,sc:0xffffff,si:1.6,sd:[8,100,6],ex:1.15},
 sunset:{z:0x3a4a8a,m:0xd98f66,w:0xffa050,fog:0xe0b088,fd:.004,hs:0xffe6c8,hg:0x7a5a38,hi:.85,sc:0xffa860,si:1.1,sd:[-70,28,35],ex:1.1},night:{z:0x050819,m:0x2b3361,w:0x40306a,fog:0x1a2040,fd:.0035,hs:0x99aaff,hg:0x3a3a4a,hi:.8,sc:0xaab8ff,si:.6,sd:[30,70,20],night:1,ex:1.2}};
@@ -1681,7 +1681,9 @@ done=a=>{const L=[];for(const g of[a.hood,...a.parts.map(p=>p.g)])g.traverse(o=>
 AN.rings=[[2,4,.35,.07],[2,4,.75,.066],[3,5,.35,.07],[3,5,.75,.066],[4,6,.45,.055],[5,7,.45,.055],[8,10,.4,.096],[9,11,.4,.096],[8,10,.75,.088],[9,11,.75,.088]].map(([i,j,t,r])=>{const m=new T.Mesh(new T.CylinderGeometry(1,1,1,12,1,true).translate(0,.5,0),mat(K));m.visible=false;scene.add(m);return{i,j,t,r,m}})}
 try{const v=JSON.parse(localStorage.getItem('dc_animals'));if(Array.isArray(v))AN.un=v.filter(x=>AN.list.some(a=>a.id===x));const on=localStorage.getItem('dc_anon');AN.cur=AN.list.find(a=>a.id===on&&AN.un.includes(on))||null}catch(e){}
 // show outfit colours as the menu swatches do: mostly self-lit, light shading, no filmic colour shift
-function trueCol(meshes){for(const m of new Set(meshes.map(o=>o.material))){if(!m.emissive||m.map)continue;m.emissive.copy(m.color).multiplyScalar(.6);m.color.multiplyScalar(.35);if(m.toneMapped){m.toneMapped=false;m.needsUpdate=true}}}
+function trueCol(meshes){const L=trueCol.s||=new Set();for(const m of new Set(meshes.map(o=>o.material))){if(!m.emissive||m.map)continue;const u=m.userData;if(!(u.tb&&m.color.equals(u.tl)))u.tb=m.color.clone();L.add(m);selfLit(m)}}
+function selfLit(m){const d=trueCol.dark,u=m.userData;m.color.copy(u.tb).multiplyScalar(d?.65:.35);u.tl=m.color.clone();m.emissive.copy(u.tb).multiplyScalar(d?.22:.6);if(m.toneMapped){m.toneMapped=false;m.needsUpdate=true}}
+function nightKit(night){trueCol.dark=night;for(const m of trueCol.s||[])selfLit(m)}
 
 const rA=new T.Vector3(),rB=new T.Vector3(),hA_=new T.Vector3(),hB_=new T.Vector3(),hU_=new T.Vector3();
 function placeSegs(L,J,F){for(const g of L){hA_.copy(J[g.i]).lerp(J[g.j],g.t0).addScaledVector(F,g.off);hB_.copy(J[g.i]).lerp(J[g.j],g.t1).addScaledVector(F,g.off);seg(g.m,hA_,hB_,g.r)}}
@@ -1697,6 +1699,7 @@ back.position.copy(JT[14]).lerp(JT[0],.55);back.quaternion.copy(_q);
 chest.position.copy(JT[14]).lerp(JT[0],.55).addScaledVector(TF,.07);chest.quaternion.copy(_q);
 for(const o of[0,1]){_b.copy(JT[12+o]).lerp(JT[10+o],.45);seg(boots[o],JT[12+o],_b,.095);
 toes[o].position.copy(JT[12+o]).addScaledVector(TF,.11).addScaledVector(TU,-.045);toes[o].quaternion.copy(_q);
+const pw=S.crash||!S.sa?0:ss(.1,.42,S.ssp||0)*(1-S.sa[o]);if(pw>.001){toes[o].quaternion.slerp(bike.quaternion,pw);_b.copy(JT[12+o]).add(FR.set(0,-.05,.11).applyQuaternion(bike.quaternion));toes[o].position.lerp(_b,pw)}
 const w=o?0:ss(0,1,S.ta);if(w>.001&&!S.crash){SH.copy(JT[12]).sub(JT[10]).normalize();KF.copy(JT[10]).sub(_b.copy(JT[8]).add(JT[12]).multiplyScalar(.5));KF.addScaledVector(SH,-KF.dot(SH)).normalize();
 TD.copy(KF).multiplyScalar(.75).addScaledVector(SH,.66).normalize();FU.copy(SH).negate().addScaledVector(TD,SH.dot(TD)).normalize();FR.crossVectors(FU,TD);
 FQ2.setFromRotationMatrix(M4.makeBasis(FR,FU,TD));toes[0].quaternion.slerp(FQ2,w);
@@ -1726,7 +1729,7 @@ S.sa=S.sa||[0,0];S.ssp=S.ssp||0;{const on0=!!(S.wst&&S.tk&&S.air<.12&&!BK_.quad&
 if(on){if(S.ssp<.01){S.sa[0]=S.tk===1?1:0;S.sa[1]=S.tk===2?1:0}S.ssl=S.tk-1}S.ssp=Math.max(0,Math.min(1,S.ssp+(on?d/.5:-d/.4)));for(let o=0;o<2;o++)S.sa[o]+=((S.ssl===o?1:0)-S.sa[o])*Math.min(1,d*5)}
 // stages: boot up onto the seat, push up to standing, then the free leg goes out behind
 const tr0=1-ss(0,1,S.ta),Uf=ss(0,.42,S.ssp)*tr0,U=ss(.28,.85,S.ssp)*tr0,Uk=ss(.62,1,S.ssp)*tr0,Um=Math.sin(Math.PI*U),Ub=Math.sin(performance.now()/420)*.018*U;
-rf.position.copy(bike.position);rf.rotation.set(-S.pitch,S.yaw,S.roll*(.5+.22*ca-.32*ai),'YXZ');rf.updateMatrixWorld(true);
+rf.position.copy(bike.position);rf.rotation.set(-S.pitch,S.yaw,S.roll*(.5+.22*ca-.32*ai),'YXZ');const wf=Q?0:(S.wb||0)*(1-ss(.08,.25,S.air))*(1-ss(0,.3,S.ssp||0));if(wf>.001)rf.quaternion.slerp(bike.quaternion,wf);rf.updateMatrixWorld(true);
 // SUPERMAN (up arrow in the air): arms straight on the bars, body stretched flat out behind over the rear fender, back arched, head up, legs trailing
 const smT=keys.ArrowUp&&S.air>.12&&!S.tk&&!BK_.quad&&!S.crash&&!S.revOn?1:0;S.sm=(S.sm||0)+(smT-(S.sm||0))*Math.min(1,dt*(smT?6:7));const SMW=ss(0,1,S.sm);let SMT=null;
 if(SMW>.002){rf.worldToLocal(_s1.copy(JT[6]));rf.worldToLocal(_s2.copy(JT[7]));const hY=(_s1.y+_s2.y)/2,hZ=(_s1.z+_s2.z)/2,sy=hY+.24*k+.02*Math.sin(tt*9)*SMW,sz=hZ-.5*k,hp=sy-.08*k,hq=sz-.5*k;
@@ -1777,6 +1780,8 @@ if(U>.002){const sa=S.sa[o]*U;_f.x=_f.x*(1-sa)+s*.5*sa;_f.y=_f.y*(1-sa)-.5*sa;_f
 if(SMW>.002){_f.x=_f.x*(1-SMW)+s*.35*SMW;_f.y=_f.y*(1-SMW)-.9*SMW;_f.z=_f.z*(1-SMW)+.05*SMW}
 ik(JT[10+o],hip,F,.42,.42,_f.transformDirection(inside>.5||tr>.01||U>.01||SMW>.01?rf.matrixWorld:bike.matrixWorld));
 // knees stay outside the tank and side panels, whatever the body is doing
+if(wf>.001&&tr<.01)for(const[j,t]of[[10+o,1],[12+o,.5]]){const P=t<1?_sb.copy(JT[10+o]).lerp(JT[12+o],t):_sb.copy(JT[j]),K=bike.worldToLocal(_sa.copy(P)),min=.25*k;
+ if(K.x*s<min&&K.y<.55*k&&K.y>-.3&&K.z>-1*k&&K.z<.55*k){K.x=min*s;bike.localToWorld(K);JT[10+o].addScaledVector(K.sub(P),wf*(t<1?1.4:1))}}
 if(wide&&tr<.01){const K=bike.worldToLocal(_c.copy(JT[10+o])),min=.43;if(K.x*s<min){K.x=min*s;bike.localToWorld(JT[10+o].copy(K))}}}
 // can can / nac nac: every bone of the swinging leg is kept out of the torso and head and below shoulder height, however hard the bike whips
 if(tr>.02){const A=JT[14],B=JT[1];_ea.copy(B).sub(A);const ll=_ea.lengthSq()||1,ul=Math.sqrt(ll);
@@ -1921,7 +1926,7 @@ const BIKES=[
 {id:'m85',n:'85 TWO-STROKE',d:'Snappy junior racer',price:10500,k:.89,pw:.8,top:.76,air:1.12,col:0xf2f2f2,pitch:1.3},
 {id:'s125',n:'125 TWO-STROKE',d:'Light, loves to rev',price:18000,k:.96,pw:.9,top:.9,air:1.07,col:0x1f5fe0,pitch:1.18},
 {id:'evl',vmax:110,n:'ELECTRIC TRAIL',d:'Budget electric: punchy, quiet, no gears',price:24000,k:.97,pw:.95,top:.9,air:1.06,col:0x16171a,pitch:1.1,ev:1},
-{id:'f250',vmax:95,n:'250 FOUR-STROKE',d:'The all-rounder (yours free)',price:0,k:1,pw:1,top:1,air:1,col:0xff5a0a,pitch:1},
+{id:'f250',vmax:105,n:'250 FOUR-STROKE',d:'The all-rounder (yours free)',price:0,k:1,pw:1,top:1,air:1,col:0xff5a0a,pitch:1},
 {id:'f450',n:'450 FOUR-STROKE',d:'Big torque, big speed',price:45000,k:1.02,pw:1.1,top:1.06,air:.92,col:0xd8202a,pitch:.82},
 {id:'ev',n:'ELECTRIC BEAST',d:'Stark Varg style: structural battery pack, instant torque, no gears',price:90000,k:1.02,pw:1.2,top:1.1,air:.98,col:0xe8edf1,pitch:1,ev:1},
 {id:'q150',n:'150 FARM QUAD',d:'Cheap and cheerful, 125-class power',price:13500,k:1,pw:.9,top:.9,air:1,col:0x2a9d4a,pitch:1.1,quad:1},
@@ -2227,8 +2232,10 @@ const animalTier=(id,at,c,d)=>({n:id[0]+id.slice(1).toLowerCase()+' suit',at:at,
  give:()=>{AN.un.push(id);keep('dc_animals',JSON.stringify(AN.un))},use:()=>setAn(AN.cur===anBy(id)?null:anBy(id))});
 const BP=[
  {n:'Flamingo suit',at:250,c:'#d9438f',d:'Head to toe pink, with a long neck, beak and feather ruff.',has:()=>FL.un,is:l=>l.fl,look:()=>({fl:true,sh:false,an:null,hx:false}),give:()=>{FL.un=true;keep('dc_flamingo','1');keep('dc_flon','0')},use:()=>setFl(!FL.on)},
+ animalTier('FROG',500,'#3a9a28','Bulging eyes, a big grin and spotty green skin.'),
  {...animalTier('SKELETON',800,'#5b6070','Skull mask with glowing eyes and bones all over.'),n:'Skeleton'},
  {n:'Shark suit',at:1300,c:'#2f7f9e',d:'Jaws over your helmet, fins on your back.',has:()=>SHS.un,is:l=>l.sh,look:()=>({fl:false,sh:true,an:null,hx:false}),give:()=>{SHS.un=true;keep('dc_shark','1');keep('dc_shon','0')},use:()=>setSh(!SHS.on)},
+ animalTier('BUNNY',1700,'#d96a94','Long ears, whiskers, buck teeth and a fluffy tail.'),
  animalTier('TIGER',2100,'#d97a12','Stripes, ears and a swinging tail.'),
  {...animalTier('ROBOT',2600,'#3c8fa8','Steel head, glowing eyes, chest lights and thrusters.'),n:'Robot'},
  animalTier('PANDA',3100,'#4f6b8a','Black and white, round ears.'),
@@ -2434,7 +2441,8 @@ const spd=Math.hypot(S.v.x,S.v.z),vh=spd>3?Math.atan2(S.v.x,S.v.z):S.yaw,fx=Math
 rw.rotation.x+=S.vf/.34*dt;fw.rotation.x+=S.vf/.34*dt;for(const w of QW)w.rotation.x=rw.rotation.x;fork.rotation.y=S.crash?0:S.steer*(S.wst?-.22:.3*(S.air<.1?1:.25))+(S.wst?Math.sin(performance.now()/230)*.07:0)-S.wh*.7-S.whV*.07-(S.scd?S.scd*Math.sin(Math.PI*Math.min(1,S.sct/.7*1.15))*.35:0);
 placeBike(dt);bike.updateMatrixWorld(true);cartTree(dt,BK_.id==='cart');if(!S.crash)ridePose(dt);drawRider();kit();if(!menu&&!NET.code&&(REP.acc+=dt)>=1/30){REP.acc=Math.min(1/30,REP.acc-1/30);REP.f.push(repSnap());if(REP.f.length>900)REP.f.shift()}netTick(dt,now);crowdTick(now);raceTick(dt,now);
 if(!S.crash&&thr&&S.air===0&&spd>2)puff(S.p.x-fx*.72,h(S.p.x-fx*.72,S.p.z-fz*.72)+.1,S.p.z-fz*.72,-S.v.x*.3,.5,-S.v.z*.3);
-if(!menu&&!S.crash&&S.air<.06&&spd>1.5){const dx=S.p.x-tlx,dz=S.p.z-tlz;if(dx*dx+dz*dz>.2){tlx=S.p.x;tlz=S.p.z;const TP=BK_.quad?[[-.72,QXR],[-.72,-QXR],[.72,QXF],[.72,-QXF]]:[[-.72,0],[.72,0]];_ts.x=BK_.quad?.8:1;for(const[w,o]of TP){const x=S.p.x+(fx*w+fz*o)*BK_.k,z=S.p.z+(fz*w-fx*o)*BK_.k,n=nrm(x,z);_tq.setFromUnitVectors(UP,_tp.set(n[0],n[1],n[2]));_ty.setFromAxisAngle(UP,vh);_tq.multiply(_ty);const gy=meshH(x,z),gc=MAP.col(x,z,gy),dk=MAP.n==='SNOW MOUNTAIN'?.32:.55;trail.setColorAt(tri%TRN,_tc.setRGB(gc[0]*dk,gc[1]*dk,gc[2]*dk));dust.material.color.setRGB(.25+gc[0]*.75,.25+gc[1]*.75,.25+gc[2]*.75);_tm.compose(_tp.set(x,gy+.035,z),_tq,_ts);trail.setMatrixAt(tri++%TRN,_tm)}trail.instanceMatrix.needsUpdate=true;trail.instanceColor.needsUpdate=true}}
+if(!menu&&!S.crash&&S.air<.06&&spd>1.5){const dx=S.p.x-tlx,dz=S.p.z-tlz;if(dx*dx+dz*dz>.2){tlx=S.p.x;tlz=S.p.z;const TP=BK_.quad?[[-.72,QXR],[-.72,-QXR],[.72,QXF],[.72,-QXF]]:[[-.72,0],[.72,0]];_ts.x=BK_.quad?.8:1;for(const[w,o]of TP){const x=S.p.x+(fx*w+fz*o)*BK_.k,z=S.p.z+(fz*w-fx*o)*BK_.k,n=nrm(x,z);_tq.setFromUnitVectors(UP,_tp.set(n[0],n[1],n[2]));_ty.setFromAxisAngle(UP,vh);_tq.multiply(_ty);// the dirt lines have their own colouring (colT), so the tyre mark has to ask for the same one
+const gy=meshH(x,z),gc=MAP.colT&&MAP.strip(x,z)?MAP.colT(x,z,MAP.h(x,z)):MAP.col(x,z,gy),dk=MAP.n==='SNOW MOUNTAIN'?.32+.3*Math.max(0,Math.min(1,(gc[0]-gc[2]-.06)/.2)):.55;trail.setColorAt(tri%TRN,_tc.setRGB(gc[0]*dk,gc[1]*dk,gc[2]*dk));dust.material.color.setRGB(.25+gc[0]*.75,.25+gc[1]*.75,.25+gc[2]*.75);_tm.compose(_tp.set(x,gy+.035,z),_tq,_ts);trail.setMatrixAt(tri++%TRN,_tm)}trail.instanceMatrix.needsUpdate=true;trail.instanceColor.needsUpdate=true}}
 for(let i=0;i<N;i++){if(dl[i]>0){dl[i]-=dt*1.1;dp[i*3]+=dv[i*3]*dt;dp[i*3+1]+=dv[i*3+1]*dt;dp[i*3+2]+=dv[i*3+2]*dt;dv[i*3+1]*=.97;if(dl[i]<=0)dp[i*3+1]=-999}}
 dg.attributes.position.needsUpdate=true;splashStep(dt);
 if(!menu&&cam.view&&cam.view.enabled)cam.clearViewOffset();
